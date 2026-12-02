@@ -5,7 +5,7 @@
 <title>فلة فون - شاشات الجوال</title>
 <style>
 *{box-sizing:border-box} body{margin:0;background:#f4f8f8;font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:#1b1b1b}
-header{background:linear-gradient(135deg,#0b6e6e,#0f8f7a);color:#fff;text-align:center;padding:22px 16px 16px}
+header{position:relative;background:linear-gradient(135deg,#0b6e6e,#0f8f7a);color:#fff;text-align:center;padding:22px 16px 16px}
 header img{height:56px;background:#fff;border-radius:12px;padding:6px 14px} header p{margin:8px 0 0;font-size:14px;opacity:.95}
 main{max-width:640px;margin:0 auto;padding:0 12px 40px}
 #tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 4px 6px} #tabs button{flex:1 0 auto;min-width:90px;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;background:#dbe8e8;color:#0b6e6e;cursor:pointer} #tabs button.on{background:#0b6e6e;color:#fff}
@@ -19,9 +19,12 @@ main{max-width:640px;margin:0 auto;padding:0 12px 40px}
 #dim{display:none;position:fixed;inset:0;background:#0007;z-index:9} #sheet{display:none;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-radius:24px 24px 0 0;padding:20px;max-width:640px;margin:0 auto;box-shadow:0 -6px 24px #0004}
 #sheet h3{margin:0 0 10px} .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee} #sheet label{display:block;margin:12px 0 4px;font-size:14px;color:#456} #sheet input{width:100%;border:1px solid #cfdcdc;border-radius:12px;padding:12px;font:inherit} #err{color:#b3261e;font-size:13px;min-height:18px;margin-top:6px}
 #send{width:100%;margin-top:8px;padding:14px;font-size:16px} #cancel{width:100%;border:0;background:none;color:#567;padding:12px;font:inherit;cursor:pointer}
+#mb{position:absolute;top:14px;right:12px;width:44px;height:44px;border:0;border-radius:12px;background:#ffffff26;cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;padding:0} #mb i{display:block;width:22px;height:3px;border-radius:2px;background:#fff}
+#mdim{display:none;position:fixed;inset:0;background:#0007;z-index:19} #drawer{position:fixed;top:0;bottom:0;right:0;width:260px;max-width:80%;background:#fff;z-index:20;transform:translateX(100%);transition:transform .2s;padding:18px 14px;box-shadow:-6px 0 24px #0004} #drawer.open{transform:none} #drawer h3{margin:4px 6px 14px;color:#0b6e6e} #drawer button{display:block;width:100%;text-align:right;border:0;border-radius:12px;padding:14px;margin:0 0 8px;font:inherit;font-weight:700;background:#eef4f4;color:#0b6e6e;cursor:pointer} #drawer button.on{background:#0b6e6e;color:#fff}
 </style></head><body>
-<header><img src="logo.png" alt="فلة فون"><p>شاشات الجوال - اطلب بسهولة عبر واتساب</p></header>
+<header><button id="mb" aria-label="القائمة"><i></i><i></i><i></i></button><img src="logo.png" alt="فلة فون"><p>شاشات الجوال - اطلب بسهولة عبر واتساب</p></header>
 <main><div id="tabs"></div><input id="q" placeholder="ابحث عن موديل"><div id="list"></div><div id="empty" style="display:none">المتجر قيد التجهيز. الأسعار تظهر هنا قريبا.</div></main>
+<div id="mdim"></div><div id="drawer"><h3>الأقسام</h3><div id="mlist"></div></div>
 <div id="dim"></div>
 <div id="sheet"><h3>تأكيد الطلب</h3><div class="row"><span id="sm"></span><b id="sp"></b></div>
 <label for="nm">الاسم</label><input id="nm" autocomplete="name"><label for="ph">رقم الجوال</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"><div id="err"></div>
@@ -38,12 +41,16 @@ function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!==u
 function render(){ var tabs=document.getElementById('tabs'), list=document.getElementById('list'), empty=document.getElementById('empty'); tabs.innerHTML=''; list.innerHTML='';
  var secs=(D&&D.sections)||[]; if(!secs.length){ empty.style.display='block'; document.getElementById('q').style.display='none'; return; } empty.style.display='none'; document.getElementById('q').style.display='';
  if(cur>=secs.length) cur=0; secs.forEach(function(s,i){ var b=el('button',i==cur?'on':'',s.name); b.onclick=function(){cur=i;render()}; tabs.appendChild(b); });
+ var ml=document.getElementById('mlist'); ml.innerHTML=''; secs.forEach(function(s,i){ var b=el('button',i==cur?'on':'',s.name); b.onclick=function(){cur=i;closeMenu();render()}; ml.appendChild(b); });
  var q=document.getElementById('q').value.trim().toLowerCase();
  secs[cur].items.forEach(function(it){ if(q&&it.model.toLowerCase().indexOf(q)<0) return; var c=el('div','card'), p=el('div','pic');
   if(it.photo){ var im=el('img'); im.src=it.photo; im.alt=it.model; p.appendChild(im) } else p.innerHTML='<div style="display:flex;direction:ltr">'+icon(it.model)+'</div>';
   var mt=el('div','mt'); mt.appendChild(el('div','m',it.model)); mt.appendChild(el('span','tag '+(it.available?'ok':'no'),it.available?'متوفر':'غير متوفر'));
   var pr=el('div','pr'); pr.appendChild(el('b','',it.price)); pr.appendChild(el('span','','ر.س')); var bt=el('button','buy','اطلب'); if(!it.available) bt.disabled=true; bt.onclick=function(){openSheet(secs[cur].name,it)};
   c.appendChild(p); c.appendChild(mt); c.appendChild(pr); c.appendChild(bt); list.appendChild(c); }); }
+function openMenu(){ document.getElementById('drawer').className='open'; document.getElementById('mdim').style.display='block'; }
+function closeMenu(){ document.getElementById('drawer').className=''; document.getElementById('mdim').style.display='none'; }
+document.getElementById('mb').onclick=openMenu; document.getElementById('mdim').onclick=closeMenu;
 function openSheet(sec,it){ pick={sec:sec,it:it}; document.getElementById('sm').textContent=it.model+' ('+sec+')'; document.getElementById('sp').textContent=it.price+' ر.س'; document.getElementById('err').textContent=''; document.getElementById('dim').style.display='block'; document.getElementById('sheet').style.display='block'; document.getElementById('nm').focus(); }
 function closeSheet(){ document.getElementById('dim').style.display='none'; document.getElementById('sheet').style.display='none'; }
 function digits(s){ return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0}); }
