@@ -48,8 +48,8 @@ function openSheet(sec,it){ pick={sec:sec,it:it}; document.getElementById('sm').
 function closeSheet(){ document.getElementById('dim').style.display='none'; document.getElementById('sheet').style.display='none'; }
 function digits(s){ return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0}); }
 document.getElementById('cancel').onclick=closeSheet; document.getElementById('dim').onclick=closeSheet; document.getElementById('q').oninput=render;
-document.getElementById('send').onclick=function(){ var name=document.getElementById('nm').value.trim(), ph=digits(document.getElementById('ph').value).replace(/[\s\-()+]/g,''), err=document.getElementById('err');
- if(name.length<2){ err.textContent='اكتب اسمك'; return } if(!/^\d{9,15}$/.test(ph)){ err.textContent='اكتب رقم جوال صحيح (أرقام فقط)'; return }
+document.getElementById('send').onclick=function(){ var name=document.getElementById('nm').value.trim(), ph=digits(document.getElementById('ph').value).replace(/[\s\-()]/g,''), err=document.getElementById('err');
+ if(name.length<2){ err.textContent='اكتب اسمك'; return } if(!/^\d+$/.test(ph)){ err.textContent='رقم الجوال أرقام فقط'; return } if(ph.length>10){ err.textContent='رقم الجوال لا يزيد عن 10 أرقام'; return } if(ph.indexOf('05')!==0){ err.textContent='رقم الجوال لازم يبدأ بـ 05'; return } if(ph.length<10){ err.textContent='رقم الجوال لازم يكون 10 أرقام، مثل 05xxxxxxxx'; return }
  var t='طلب جديد من المتجر\nالقسم: '+pick.sec+'\nالموديل: '+pick.it.model+'\nالسعر: '+pick.it.price+' ريال\nالاسم: '+name+'\nالجوال: '+ph;
  window.location.href='https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t); };
 fetch('catalog.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){D=j;render()}).catch(function(){D={sections:[]};render()});
