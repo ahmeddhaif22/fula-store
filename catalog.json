@@ -1,1 +1,257 @@
-{"updated":"2026-12-02","whatsapp":"966503026455","shop":"فلة فون","sections":[]}
+{
+  "updated": "2026-12-02",
+  "whatsapp": "966503026455",
+  "shop": "فلة فون",
+  "sections": [
+    {
+      "name": "Oled",
+      "items": [
+        {
+          "model": "iPhone 12 Pro",
+          "price": "200",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 12 Pro Max",
+          "price": "250",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 13",
+          "price": "230",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 13 Pro",
+          "price": "280",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 13 Pro Max",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14",
+          "price": "250",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14 Plus",
+          "price": "250",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14 Pro",
+          "price": "290",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14 Pro Max",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15 Plus",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15 Pro",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15 Pro Max",
+          "price": "350",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 16",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 16 Plus",
+          "price": "300",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 16 Pro",
+          "price": "380",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 16 Pro Max",
+          "price": "400",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 17",
+          "price": "400",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 17 Pro",
+          "price": "450",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 17 Pro Max",
+          "price": "450",
+          "available": true,
+          "photo": ""
+        }
+      ]
+    },
+    {
+      "name": "Mino",
+      "items": [
+        {
+          "model": "iPhone 11",
+          "price": "100",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 11 Pro",
+          "price": "120",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 11 Pro Max",
+          "price": "120",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 12 \/ 12 Pro",
+          "price": "130",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 12 Pro Max",
+          "price": "180",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 13",
+          "price": "130",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 13 Pro",
+          "price": "150",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 13 Pro Max",
+          "price": "180",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14",
+          "price": "140",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14 Plus",
+          "price": "190",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14 Pro",
+          "price": "180",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 14 Pro Max",
+          "price": "200",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15",
+          "price": "180",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15 Plus",
+          "price": "200",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15 Pro",
+          "price": "200",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone 15 Pro Max",
+          "price": "200",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone X",
+          "price": "100",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone X Max",
+          "price": "100",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone XR",
+          "price": "100",
+          "available": true,
+          "photo": ""
+        },
+        {
+          "model": "iPhone Xs",
+          "price": "100",
+          "available": true,
+          "photo": ""
+        }
+      ]
+    }
+  ]
+}
