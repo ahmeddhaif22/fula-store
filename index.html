@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>فلة فون - شاشات الجوال</title>
+<style>
+*{box-sizing:border-box} body{margin:0;background:#f4f8f8;font-family:system-ui,"Segoe UI",Tahoma,"Noto Sans Arabic",sans-serif;color:#1b1b1b}
+header{background:linear-gradient(135deg,#0b6e6e,#0f8f7a);color:#fff;text-align:center;padding:22px 16px 16px}
+header img{height:56px;background:#fff;border-radius:12px;padding:6px 14px} header p{margin:8px 0 0;font-size:14px;opacity:.95}
+main{max-width:640px;margin:0 auto;padding:0 12px 40px}
+#tabs{display:flex;gap:8px;overflow-x:auto;padding:14px 4px 6px} #tabs button{flex:1 0 auto;min-width:90px;border:0;border-radius:14px;padding:11px 16px;font:inherit;font-weight:700;background:#dbe8e8;color:#0b6e6e;cursor:pointer} #tabs button.on{background:#0b6e6e;color:#fff}
+#q{width:100%;border:1px solid #d5e0e0;border-radius:14px;padding:12px 14px;font:inherit;margin:8px 0 4px;background:#fff}
+.card{display:flex;align-items:center;gap:12px;background:#fff;border-radius:16px;padding:10px 12px;margin:10px 0;box-shadow:0 2px 8px #0b6e6e1f}
+.pic{width:84px;height:84px;border-radius:12px;background:#e6f3f1;display:flex;align-items:center;justify-content:center;overflow:hidden;flex:none} .pic img{width:100%;height:100%;object-fit:cover}
+.mt{flex:1;min-width:0} .m{font-weight:700;font-size:16px;direction:ltr;text-align:right} .tag{display:inline-block;margin-top:5px;font-size:12px;padding:2px 9px;border-radius:9px} .ok{background:#e1f6e8;color:#1c7a3c} .no{background:#fde7e7;color:#b3261e}
+.pr{text-align:center;color:#0b6e6e;min-width:56px} .pr b{display:block;font-size:21px} .pr span{font-size:12px}
+.buy{border:0;border-radius:12px;padding:11px 16px;font:inherit;font-weight:700;color:#fff;background:#25d366;cursor:pointer} .buy[disabled]{background:#bfc9c9;cursor:default}
+#empty{text-align:center;color:#567;padding:60px 10px;font-size:17px}
+#dim{display:none;position:fixed;inset:0;background:#0007;z-index:9} #sheet{display:none;position:fixed;bottom:0;left:0;right:0;z-index:10;background:#fff;border-radius:24px 24px 0 0;padding:20px;max-width:640px;margin:0 auto;box-shadow:0 -6px 24px #0004}
+#sheet h3{margin:0 0 10px} .row{display:flex;justify-content:space-between;padding:8px 0;border-bottom:1px solid #eee} #sheet label{display:block;margin:12px 0 4px;font-size:14px;color:#456} #sheet input{width:100%;border:1px solid #cfdcdc;border-radius:12px;padding:12px;font:inherit} #err{color:#b3261e;font-size:13px;min-height:18px;margin-top:6px}
+#send{width:100%;margin-top:8px;padding:14px;font-size:16px} #cancel{width:100%;border:0;background:none;color:#567;padding:12px;font:inherit;cursor:pointer}
+</style></head><body>
+<header><img src="logo.png" alt="فلة فون"><p>شاشات الجوال - اطلب بسهولة عبر واتساب</p></header>
+<main><div id="tabs"></div><input id="q" placeholder="ابحث عن موديل"><div id="list"></div><div id="empty" style="display:none">المتجر قيد التجهيز. الأسعار تظهر هنا قريبا.</div></main>
+<div id="dim"></div>
+<div id="sheet"><h3>تأكيد الطلب</h3><div class="row"><span id="sm"></span><b id="sp"></b></div>
+<label for="nm">الاسم</label><input id="nm" autocomplete="name"><label for="ph">رقم الجوال</label><input id="ph" inputmode="tel" autocomplete="tel" placeholder="05xxxxxxxx"><div id="err"></div>
+<button class="buy" id="send">إرسال الطلب عبر واتساب</button><button id="cancel">إلغاء</button></div>
+<script>
+function icon(model){ var m=model.toLowerCase(), pro=/pro/.test(m)&&m.indexOf('/')<0, n=parseInt((m.match(/\d+/)||[0])[0],10), x=/\bx/.test(m)||/xr|xs/.test(m);
+ var island=(n>=15)||(n==14&&pro); var cam=pro?'tri':(n>=16?'vert':(x&&!/xr|11/.test(m)?'vert':'diag'));
+ var f='<rect x="0" y="0" width="34" height="64" rx="8" fill="#1b2b2b"/><rect x="2" y="2" width="30" height="60" rx="6" fill="#dff1ef"/>'+(island?'<rect x="10" y="3" width="14" height="4.5" rx="2.2" fill="#000"/>':'<path d="M8 0h18v3q0 4-4 4H12q-4 0-4-4z" fill="#000"/>');
+ var L=function(cx,cy,r){return '<circle cx="'+cx+'" cy="'+cy+'" r="'+r+'" fill="#222" stroke="#8aa" stroke-width="1.5"/>'}, b='<rect x="0" y="0" width="34" height="64" rx="8" fill="#0b6e6e"/><g transform="translate(2,2)">';
+ if(cam=='tri') b+='<rect x="4" y="4" width="26" height="28" rx="7" fill="#d7e4e4" stroke="#8aa"/>'+L(11,12,4.6)+L(23,12,4.6)+L(11,25,4.6); else if(cam=='vert') b+='<rect x="5" y="4" width="14" height="30" rx="7" fill="#d7e4e4" stroke="#8aa"/>'+L(12,12,4.4)+L(12,26,4.4); else b+=L(11,11,5.2)+L(11,25,5.2); b+='</g>';
+ return '<svg width="34" height="62" viewBox="-2 -2 38 68">'+f+'</svg><svg width="34" height="62" viewBox="-2 -2 38 68" style="margin-right:2px">'+b+'</svg>'; }
+var D=null, cur=0, pick=null;
+function el(t,c,x){var e=document.createElement(t); if(c)e.className=c; if(x!==undefined)e.textContent=x; return e}
+function render(){ var tabs=document.getElementById('tabs'), list=document.getElementById('list'), empty=document.getElementById('empty'); tabs.innerHTML=''; list.innerHTML='';
+ var secs=(D&&D.sections)||[]; if(!secs.length){ empty.style.display='block'; document.getElementById('q').style.display='none'; return; } empty.style.display='none'; document.getElementById('q').style.display='';
+ if(cur>=secs.length) cur=0; secs.forEach(function(s,i){ var b=el('button',i==cur?'on':'',s.name); b.onclick=function(){cur=i;render()}; tabs.appendChild(b); });
+ var q=document.getElementById('q').value.trim().toLowerCase();
+ secs[cur].items.forEach(function(it){ if(q&&it.model.toLowerCase().indexOf(q)<0) return; var c=el('div','card'), p=el('div','pic');
+  if(it.photo){ var im=el('img'); im.src=it.photo; im.alt=it.model; p.appendChild(im) } else p.innerHTML='<div style="display:flex;direction:ltr">'+icon(it.model)+'</div>';
+  var mt=el('div','mt'); mt.appendChild(el('div','m',it.model)); mt.appendChild(el('span','tag '+(it.available?'ok':'no'),it.available?'متوفر':'غير متوفر'));
+  var pr=el('div','pr'); pr.appendChild(el('b','',it.price)); pr.appendChild(el('span','','ر.س')); var bt=el('button','buy','اطلب'); if(!it.available) bt.disabled=true; bt.onclick=function(){openSheet(secs[cur].name,it)};
+  c.appendChild(p); c.appendChild(mt); c.appendChild(pr); c.appendChild(bt); list.appendChild(c); }); }
+function openSheet(sec,it){ pick={sec:sec,it:it}; document.getElementById('sm').textContent=it.model+' ('+sec+')'; document.getElementById('sp').textContent=it.price+' ر.س'; document.getElementById('err').textContent=''; document.getElementById('dim').style.display='block'; document.getElementById('sheet').style.display='block'; document.getElementById('nm').focus(); }
+function closeSheet(){ document.getElementById('dim').style.display='none'; document.getElementById('sheet').style.display='none'; }
+function digits(s){ return s.replace(/[\u0660-\u0669]/g,function(d){return d.charCodeAt(0)-0x660}).replace(/[\u06F0-\u06F9]/g,function(d){return d.charCodeAt(0)-0x6F0}); }
+document.getElementById('cancel').onclick=closeSheet; document.getElementById('dim').onclick=closeSheet; document.getElementById('q').oninput=render;
+document.getElementById('send').onclick=function(){ var name=document.getElementById('nm').value.trim(), ph=digits(document.getElementById('ph').value).replace(/[\s\-()+]/g,''), err=document.getElementById('err');
+ if(name.length<2){ err.textContent='اكتب اسمك'; return } if(!/^\d{9,15}$/.test(ph)){ err.textContent='اكتب رقم جوال صحيح (أرقام فقط)'; return }
+ var t='طلب جديد من المتجر\nالقسم: '+pick.sec+'\nالموديل: '+pick.it.model+'\nالسعر: '+pick.it.price+' ريال\nالاسم: '+name+'\nالجوال: '+ph;
+ window.location.href='https://wa.me/'+D.whatsapp+'?text='+encodeURIComponent(t); };
+fetch('catalog.json?'+Date.now()).then(function(r){return r.json()}).then(function(j){D=j;render()}).catch(function(){D={sections:[]};render()});
+</script></body></html>
